@@ -1,0 +1,183 @@
+.home-hero {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 82% 55%, rgba(196, 159, 93, 0.18), transparent 34%),
+        linear-gradient(115deg, #12392e 0%, #174638 58%, #1c5141 100%);
+}
+
+.home-hero::before,
+.home-hero::after {
+    position: absolute;
+    content: '';
+    pointer-events: none;
+}
+
+.home-hero::before {
+    inset: 0;
+    opacity: 0.08;
+    background-image: url('../../../images/bg.png');
+    background-size: 270px;
+    background-position: right center;
+    mix-blend-mode: screen;
+}
+
+.home-hero::after {
+    top: -190px;
+    right: -120px;
+    width: 540px;
+    height: 540px;
+    border: 1px solid rgba(231, 205, 151, 0.2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px rgba(231, 205, 151, 0.035), 0 0 0 58px rgba(231, 205, 151, 0.025);
+}
+
+.home-hero__inner {
+    position: relative;
+    z-index: 1;
+    min-height: 390px;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+.home-hero__content {
+    max-width: 700px;
+}
+
+.home-hero__eyebrow {
+    margin: 0 0 14px;
+    color: #e6c887;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.home-hero__title.MuiTypography-root {
+    margin: 0;
+    color: #fff;
+    font-family: 'Noto Sans Bengali', 'Noto Serif Bengali', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.home-hero__description.MuiTypography-root {
+    max-width: 610px;
+    margin-top: 16px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.home-hero__actions .MuiButton-root {
+    min-height: 46px;
+    padding: 9px 22px;
+    border-radius: 3px;
+    font-family: 'Noto Sans Bengali', 'Noto Sans', sans-serif;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.home-hero__primary.MuiButton-root {
+    color: #173c30;
+    background: #e6c887;
+}
+
+.home-hero__primary.MuiButton-root:hover {
+    background: #f0d7a1;
+}
+
+.home-hero__secondary.MuiButton-root {
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    color: #fff;
+}
+
+.home-hero__secondary.MuiButton-root:hover {
+    border-color: #e6c887;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.home-hero__feature {
+    flex: 0 0 290px;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    border: 1px solid rgba(231, 205, 151, 0.48);
+    background: rgba(10, 39, 30, 0.32);
+    text-align: center;
+}
+
+.home-hero__ornament {
+    margin-bottom: 10px;
+    color: #e6c887;
+    font-size: 36px;
+    line-height: 1;
+}
+
+.home-hero__feature p {
+    margin: 0 0 12px;
+    color: #f4dfb1;
+    font-family: serif;
+    font-size: 25px;
+    line-height: 1.7;
+}
+
+.home-hero__feature span {
+    color: rgba(255, 255, 255, 0.83);
+    font-size: 13px;
+}
+
+.home-hero__feature-rule {
+    width: 40px;
+    height: 1px;
+    margin: 17px 0 10px;
+    background: #e6c887;
+}
+
+@media (max-width: 900px) {
+    .home-hero__inner {
+        min-height: 360px;
+        gap: 24px;
+    }
+
+    .home-hero__feature {
+        flex-basis: 240px;
+        padding: 22px 16px;
+    }
+}
+
+@media (max-width: 650px) {
+    .home-hero__inner {
+        min-height: 0;
+        display: block !important;
+        padding-top: 50px;
+        padding-bottom: 48px;
+    }
+
+    .home-hero__title.MuiTypography-root {
+        font-size: clamp(30px, 8vw, 40px);
+    }
+
+    .home-hero__description.MuiTypography-root {
+        font-size: 14px;
+    }
+
+    .home-hero__feature {
+        display: none;
+    }
+}

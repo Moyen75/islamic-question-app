@@ -8,101 +8,36 @@ import bani from '../../../images/bani.png'
 import banies from '../../../images/is-banies.png'
 import design from '../../../images/is-design.png'
 
+const departments = [
+    { title: 'আরবি ভাষা বিভাগ', description: 'আরবি ভাষা শেখার কোর্স', image: book },
+    { title: 'আলেম-আলেমা বিভাগ', description: 'আলেম ও আলেমাদের জন্য পাঠক্রম', image: design },
+    { title: 'সাকিনা বিভাগ', description: 'সাকিনা কোর্সে অধ্যয়নের সুযোগ', image: bani },
+    { title: 'হিফজুল কুরআন বিভাগ', description: 'কুরআন হিফজের কোর্স', image: contact },
+    { title: 'মাদানি নেসাব বিভাগ', description: 'মাদানি নেসাবের পাঠক্রম', image: books },
+    { title: 'ইফতা ও আদব বিভাগ', description: 'ইফতা ও আদবের অধ্যয়ন', image: banies }
+];
+
 const SixPack = () => {
     return (
-        <Box sx={{marginTop:'80px'}}>
+        <Box id="departments" sx={{marginTop:'36px'}}>
             <Container sx={{ marginTop: '20px' }}>
+                <Typography variant="h4" sx={{ textAlign: 'center', marginBottom: '20px' }}>
+                    বিভাগসমূহ
+                </Typography>
                 <Grid container spacing={2}>
-                    <Grid item xs={12} md={4}>
-                        <Box className='main-pack' onClick={()=>console.log('box clicked')}>
-                            <Box>
-                                <img src={book} alt="" />
+                    {departments.map((course) => (
+                        <Grid item xs={12} md={4} key={course.title}>
+                            <Box className='main-pack'>
+                                <Box>
+                                    <img src={course.image} alt="" />
+                                </Box>
+                                <Box sx={{ textAlign: 'left', paddingRight: '15px' }}>
+                                    <Typography>{course.title}</Typography>
+                                    <Typography>{course.description}</Typography>
+                                </Box>
                             </Box>
-                            <Box sx={{ textAlign: 'left', paddingRight: '15px' }}>
-                                <Typography>
-                                    দারুল ইফতা
-                                </Typography>
-                                <Typography>
-                                    আপনার জিজ্ঞাসা ও সমাধান
-                                </Typography>
-                            </Box>
-                        </Box>
-                    </Grid>
-                    <Grid item xs={12} md={4}>
-                        <Box className='main-pack' onClick={()=>console.log('box clicked')}>
-                            <Box>
-                                <img style={{marginLeft:'15px'}} src={design} alt="" />
-                            </Box>
-                            <Box sx={{ textAlign: 'left', paddingRight: '15px' }}>
-                                <Typography>
-                                    দারুল ইফতা
-                                </Typography>
-                                <Typography>
-                                    আপনার জিজ্ঞাসা ও সমাধান
-                                </Typography>
-                            </Box>
-                        </Box>
-                    </Grid>
-                    <Grid item xs={12} md={4}>
-                        <Box className='main-pack' onClick={()=>console.log('box clicked')}>
-                            <Box>
-                                <img src={bani} alt="" />
-                            </Box>
-                            <Box sx={{ textAlign: 'left', paddingRight: '15px' }}>
-                                <Typography>
-                                    দারুল ইফতা
-                                </Typography>
-                                <Typography>
-                                    আপনার জিজ্ঞাসা ও সমাধান
-                                </Typography>
-                            </Box>
-                        </Box>
-                    </Grid>
-                    <Grid item xs={12} md={4}>
-                        <Box className='main-pack' onClick={()=>console.log('box clicked')}>
-                            <Box>
-                                <img style={{marginLeft:'15px'}} src={contact} alt="" />
-                            </Box>
-                            <Box sx={{ textAlign: 'left', paddingRight: '15px' }}>
-                                <Typography>
-                                    দারুল ইফতা
-                                </Typography>
-                                <Typography>
-                                    আপনার জিজ্ঞাসা ও সমাধান
-                                </Typography>
-                            </Box>
-                        </Box>
-                    </Grid>
-                    <Grid item xs={12} md={4}>
-                        <Box className='main-pack' onClick={()=>console.log('box clicked')}>
-                            <Box>
-                                <img src={books} alt="" />
-                            </Box>
-                            <Box sx={{ textAlign: 'left', paddingRight: '15px' }}>
-                                <Typography>
-                                    দারুল ইফতা
-                                </Typography>
-                                <Typography>
-                                    আপনার জিজ্ঞাসা ও সমাধান
-                                </Typography>
-                            </Box>
-                        </Box>
-                    </Grid>
-                    <Grid item xs={12} md={4}>
-                        <Box className='main-pack' onClick={()=>console.log('box clicked')}>
-                            <Box>
-                                <img src={banies} alt="" />
-                            </Box>
-                            <Box sx={{ textAlign: 'left', paddingRight: '15px' }}>
-                                <Typography>
-                                    দারুল ইফতা
-                                </Typography>
-                                <Typography>
-                                    আপনার জিজ্ঞাসা ও সমাধান
-                                </Typography>
-                            </Box>
-                        </Box>
-                    </Grid>
+                        </Grid>
+                    ))}
                 </Grid>
             </Container>
         </Box>

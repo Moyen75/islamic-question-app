@@ -21,6 +21,9 @@ import Anondo from './pages/Anondo/Anondo';
 import AhleHadith from './pages/AhleHadith/AhleHadith';
 import History from './pages/History/History';
 import PrivateRoute from './pages/PrivateRoute/PrivateRoute';
+import About from './pages/About/About';
+import Courses from './pages/Courses/Courses';
+import Admission from './pages/Admission/Admission';
 
 function App() {
   return (
@@ -30,6 +33,9 @@ function App() {
           <Routes>
           <Route path='/ask' element={<PrivateRoute><AskQuestion /></PrivateRoute>}></Route>
             <Route path='/' element={<Home></Home>}></Route>
+            <Route path='/about' element={<About />}></Route>
+            <Route path='/courses' element={<Courses />}></Route>
+            <Route path='/admission' element={<Admission />}></Route>
             <Route path='/login' element={<Login />}></Route>
             <Route path='/register' element={<Register />}></Route>
             <Route path='/postQuestion' element={<PostQuestion />}></Route>

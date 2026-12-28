@@ -7,160 +7,25 @@ import TabPanelUnstyled from '@mui/base/TabPanelUnstyled';
 import { buttonUnstyledClasses } from '@mui/base/ButtonUnstyled';
 import TabUnstyled, { tabUnstyledClasses } from '@mui/base/TabUnstyled';
 import { Container, Grid, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
-import img from '../../../images/download.png'
+import img from '../../../images/download.png';
 
+const courseQuestions = [
+    'কোন কোন বিষয়ে কোর্স করা যায়?',
+    'নাহু-সরফ কোর্সে কী শেখানো হয়?',
+    'কারা আলেম-আলেমা কোর্সে অংশ নিতে পারবেন?',
+    'আরবি ভাষা কোর্সে কী কী দক্ষতা চর্চা হয়?',
+    'হিফজুল কুরআন ও মাদানি নেসাবের কোর্স আছে কি?',
+    'ইফতা ও আদব বিভাগে কীভাবে পড়াশোনা শুরু করব?'
+];
 
-
-const data1 = [
-  {
-    q: ' পুরুষের চুল কাটার সুন্নত তরিকা কয়টি এবং কি কি?',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'নির্ধারিত সময়ের আগে কি যাকাত আদায় করা যাবে?',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'বিতর নামাজে দুয়ায়ে কুনুত না পড়লে কি গুনাহ হবে?',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  }
-]
-const data2 = [
-  {
-    q: 'জিনদের কাছে কোন কিছু জিজ্ঞেস করা বা তাদের সাহায্য নেয়া যাবে কি?',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'view'
-  },
-  {
-    q: 'যদি কোনো কারণবশত ফজরের ২ রাকাআত সুন্নত, ২ রাকাআত  ফরজের পর এবং যোহরের ৪ রাকাআত সুন্নত, ৪ রাকাআত  ফরজের পর আদায় করি তাহলে কি হবে?',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'view'
-  },
-  {
-    q: ' পুরুষের চুল কাটার সুন্নত তরিকা কয়টি এবং কি কি?',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'view'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'view'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'view'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'view'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  },
-  {
-    q: 'osjdflsjflfdsfjsl',
-    a: 'lsjflsdjflsjfdlksjflk',
-    d: '5 oct 2021',
-    s: 'new'
-  }
-]
-
+const admissionQuestions = [
+    'ভর্তির জন্য কারা আবেদন করতে পারবেন?',
+    'কোর্সের বর্তমান ফি কীভাবে জানব?',
+    'কীভাবে ভর্তি প্রক্রিয়া সম্পন্ন করব?',
+    'আলিয়া, কওমি ও জেনারেল শিক্ষার্থীরা কি আবেদন করতে পারবেন?',
+    'আলেম-আলেমা কোর্সে বয়স বা পেশার বাধা আছে কি?',
+    'ভর্তি বিষয়ে কার সঙ্গে যোগাযোগ করব?'
+];
 
 const Tab = styled(TabUnstyled)`
     font-family: IBM Plex Sans, sans-serif;
@@ -177,27 +42,27 @@ const Tab = styled(TabUnstyled)`
     &:hover {
       background-color: #e5d8ca;
       color: #7b654d;
-    cursor: pointer;
+      cursor: pointer;
     }
-  
+
     &.${buttonUnstyledClasses.focusVisible} {
       color: #fff;
       outline: none;
       background-color: #e5d8ca;
-    cursor: unset;
+      cursor: unset;
     }
-  
+
     &.${tabUnstyledClasses.selected} {
       background-color: #e5d8ca;
       color: #7b654d;
       cursor: unset;
     }
-  
+
     &.${buttonUnstyledClasses.disabled} {
       opacity: 0.5;
       cursor: not-allowed;
     }
-  `;
+`;
 
 const TabPanel = styled(TabPanelUnstyled)`
   width: 100%;
@@ -214,126 +79,83 @@ const TabsList = styled(TabsListUnstyled)`
   align-content: space-between;
   transition:all .3s;
 `;
-const TopQuestions = () => {
-  return (
-    <Box sx={{ marginTop: '100px' }} className='main-top-question'>
-      <Container>
-        <TabsUnstyled defaultValue={0}>
-          <TabsList>
-            <Tab>নির্বাচিত প্রশ্ন</Tab>
-            <Tab>নতুন প্রশ্ন </Tab>
-          </TabsList>
-          <TabPanel value={0}>
-            <Grid container sx={{ backgroundColor: 'white', paddingTop: "20px" }}>
-              <Grid item xs={12} md={4}>
-                <Box sx={{ borderRight: { xs: 'none', md: '1px solid #E4E2DF', padding: '2px 10px' } }}>
-                  {data1.slice(0, 3).map(data => <Box>
-                    <Box className='questions'>
-                      <Box className='question-box'>
-                        <Link to='/'><img style={{ width: "100%", height: '100%' }} src={img} alt="" /></Link>
-                      </Box>
-                      <Box sx={{ textAlign: 'left' }}>
-                        <Typography>
-                          {data.q}
-                        </Typography>
-                        <Link className='question-link' to={`/selected/`}><i class="fas fa-angle-right"></i> বিস্তারিত </Link>
-                      </Box>
-                    </Box>
-                  </Box>)}
-                </Box>
 
-              </Grid>
-              <Grid item xs={12} md={4}>
-                <Box sx={{ borderRight: { xs: 'none', md: '1px solid #E4E2DF', padding: '2px 10px' } }}>
-                  {data1.slice(0, 3).map(data => <Box>
-                    <Box className='questions'>
-                      <Box className='question-box'>
-                        <Link to='/'><img style={{ width: "100%", height: '100%' }} src={img} alt="" /></Link>
-                      </Box>
-                      <Box sx={{ textAlign: 'left' }}>
-                        <Typography>
-                          {data.q}
-                        </Typography>
-                        <Link className='question-link' to={`/selected/`}><i class="fas fa-angle-right"></i> বিস্তারিত </Link>
-                      </Box>
+const QuestionList = ({ questions }) => (
+    <Box sx={{ borderRight: { xs: 'none', md: '1px solid #E4E2DF' }, padding: '2px 10px' }}>
+        {questions.map((question) => (
+            <Box key={question}>
+                <Box className="questions">
+                    <Box className="question-box">
+                        <a href="#courses">
+                            <img style={{ width: '100%', height: '100%' }} src={img} alt="" />
+                        </a>
                     </Box>
-                  </Box>)}
-                </Box>
-              </Grid>
-              <Grid item xs={12} md={4}>
-                <Box sx={{ textAlign: 'left', paddingLeft: '15px' }}>
-                  <Typography>
-                    তারিখঃ২৩/১২/২০২১
-                  </Typography>
-                  <Typography variant='h4'>
-                    গোবরে লেপা ঘরে বা উঠানে নামাজ পরার বিধান ...
-                  </Typography>
-                  <Typography>
-                    প্রশ্নঃ যদি বাড়ির উঠান গোবর দিয়ে লেপা হয় তাহলে সেখানে নামাজ পড়া যাবে কি?
-                  </Typography>
-                  <Link className='question-link' to={`/selected/`}><i class="fas fa-angle-right"></i> বিস্তারিত </Link>
-                </Box>
-              </Grid>
-            </Grid>
-          </TabPanel>
-          <TabPanel value={1}>
-            <Grid container  sx={{ backgroundColor: 'white', paddingTop: "20px" }}>
-              <Grid item xs={12} md={4}>
-                <Box sx={{ borderRight: { xs: 'none', md: '1px solid #E4E2DF', padding: '2px 10px' } }}>
-                  {data2.slice(0, 3).map(data => <Box>
-                    <Box className='questions'>
-                      <Box className='question-box'>
-                        <Link to='/'><img style={{ width: "100%", height: '100%' }} src={img} alt="" /></Link>
-                      </Box>
-                      <Box sx={{ textAlign: 'left' }}>
-                        <Typography>
-                          {data.q}
-                        </Typography>
-                        <Link className='question-link' to={`/selected/`}><i class="fas fa-angle-right"></i> বিস্তারিত </Link>
-                      </Box>
+                    <Box sx={{ textAlign: 'left' }}>
+                        <Typography>{question}</Typography>
+                        <a className="question-link" href="#contact">
+                            <i className="fas fa-angle-right" /> বিস্তারিত
+                        </a>
                     </Box>
-                  </Box>)}
                 </Box>
-
-              </Grid>
-              <Grid item xs={12} md={4}>
-                <Box sx={{ borderRight: { xs: 'none', md: '1px solid #E4E2DF', padding: '2px 10px' } }}>
-                  {data2.slice(0, 3).map(data => <Box>
-                    <Box className='questions'>
-                      <Box className='question-box'>
-                        <Link to='/'><img style={{ width: "100%", height: '100%' }} src={img} alt="" /></Link>
-                      </Box>
-                      <Box sx={{ textAlign: 'left' }}>
-                        <Typography>
-                          {data.q}
-                        </Typography>
-                        <Link className='question-link' to={`/selected/`}><i class="fas fa-angle-right"></i> বিস্তারিত </Link>
-                      </Box>
-                    </Box>
-                  </Box>)}
-                </Box>
-              </Grid>
-              <Grid item xs={12} md={4} sx={{order:{xs:'1',md:'3'}}}>
-                <Box sx={{ textAlign: 'left', paddingLeft: '15px'  }}>
-                  <Typography>
-                    তারিখঃ২৩/১২/২০২১
-                  </Typography>
-                  <Typography variant='h4'>
-                    সাপ,ইদুর ও অন্যান্য ক্ষতিকর প্রানি মারার বিধান  ...
-                  </Typography>
-                  <Typography>
-                    প্রশ্নঃ সাপ,ইদুর ও অন্যান্য ক্ষতিকর প্রানি মারা যাবে কি?
-                  </Typography>
-                  <Link className='question-link' to={`/selected/`}><i class="fas fa-angle-right"></i> বিস্তারিত </Link>
-                </Box>
-              </Grid>
-            </Grid>
-          </TabPanel>
-        </TabsUnstyled>
-      </Container>
-
+            </Box>
+        ))}
     </Box>
-  );
-};
+);
+
+const FeaturedCourse = ({ title, description }) => (
+    <Box sx={{ textAlign: 'left', paddingLeft: '15px' }}>
+        <Typography>আমাদের কোর্স</Typography>
+        <Typography variant="h4">{title}</Typography>
+        <Typography>{description}</Typography>
+        <a className="question-link" href="#contact">
+            <i className="fas fa-angle-right" /> ভর্তি তথ্য
+        </a>
+    </Box>
+);
+
+const TopQuestions = () => (
+    <Box sx={{ marginTop: '52px' }} className="main-top-question">
+        <Container>
+            <TabsUnstyled defaultValue={0}>
+                <TabsList>
+                    <Tab>কোর্স সম্পর্কিত প্রশ্ন</Tab>
+                    <Tab>ভর্তি ও ফি</Tab>
+                </TabsList>
+                <TabPanel value={0}>
+                    <Grid container sx={{ backgroundColor: 'white', paddingTop: '20px' }}>
+                        <Grid item xs={12} md={4}>
+                            <QuestionList questions={courseQuestions.slice(0, 3)} />
+                        </Grid>
+                        <Grid item xs={12} md={4}>
+                            <QuestionList questions={courseQuestions.slice(3)} />
+                        </Grid>
+                        <Grid item xs={12} md={4}>
+                            <FeaturedCourse
+                                title="নাহু-সরফ ও আরবি কিতাব পাঠ"
+                                description="ব্যাকরণ, তাহকীক, তারকীব ও ইবারতের ধাপে ধাপে চর্চার মাধ্যমে আরবি কিতাব বোঝার ভিত্তি তৈরি করুন।"
+                            />
+                        </Grid>
+                    </Grid>
+                </TabPanel>
+                <TabPanel value={1}>
+                    <Grid container sx={{ backgroundColor: 'white', paddingTop: '20px' }}>
+                        <Grid item xs={12} md={4}>
+                            <QuestionList questions={admissionQuestions.slice(0, 3)} />
+                        </Grid>
+                        <Grid item xs={12} md={4}>
+                            <QuestionList questions={admissionQuestions.slice(3)} />
+                        </Grid>
+                        <Grid item xs={12} md={4}>
+                            <FeaturedCourse
+                                title="আপনার জন্য উপযুক্ত কোর্স বেছে নিন"
+                                description="বিশেষ কোর্সের ফি ২০০ টাকা থেকে শুরু হতে পারে। বর্তমান ফি ও ভর্তি-সংক্রান্ত তথ্য সরাসরি জেনে নিন।"
+                            />
+                        </Grid>
+                    </Grid>
+                </TabPanel>
+            </TabsUnstyled>
+        </Container>
+    </Box>
+);
 
 export default TopQuestions;

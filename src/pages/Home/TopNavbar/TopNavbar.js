@@ -1,158 +1,160 @@
-import { Box } from '@mui/system';
 import React from 'react';
-import AppBar from '@mui/material/AppBar';
-import Toolbar from '@mui/material/Toolbar';
-import IconButton from '@mui/material/IconButton';
-import Menu from '@mui/material/Menu';
-import MenuIcon from '@mui/icons-material/Menu';
-import Container from '@mui/material/Container';
+import {
+    Box,
+    Button,
+    Container,
+    Drawer,
+    IconButton,
+    List,
+    ListItemButton,
+    ListItemText,
+    Typography
+} from '@mui/material';
+import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
+import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
+import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import { Link } from 'react-router-dom';
-import '../../../Style/Style.css'
-import { Button, Typography } from '@mui/material';
+import '../../../Style/Style.css';
+import './TopNavbar.css';
 import useFirebase from '../../../firebase/useFirebase';
 import ListDrawer from '../ListDrawer/ListDrawer';
 
+const navigation = [
+    { label: 'আমাদের সম্পর্কে', to: '/about' },
+    { label: 'বিভাগসমূহ', to: '/#departments' },
+    { label: 'কোর্সসমূহ', to: '/courses' },
+    { label: 'অনলাইন এডমিশন', to: '/admission' },
+    { label: 'রেজাল্ট', to: '/#results' }
+];
+
+const departmentCategories = [
+    { label: 'আরবি ভাষা বিভাগ', to: '/#departments' },
+    { label: 'আলেম-আলেমা বিভাগ', to: '/#departments' },
+    { label: 'সাকিনা বিভাগ', to: '/#departments' },
+    { label: 'হিফজুল কুরআন বিভাগ', to: '/#departments' },
+    { label: 'মাদানি নেসাব বিভাগ', to: '/#departments' },
+    { label: 'ইফতা ও আদব বিভাগ', to: '/#departments' }
+];
+
 const TopNavbar = () => {
-    const [state, setState] = React.useState({ right: false });
+    const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+    const [drawerState, setDrawerState] = React.useState({ right: false });
+    const { user, logOut } = useFirebase();
 
     const toggleDrawer = (anchor, open) => (event) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
             return;
         }
 
-        setState({ ...state, [anchor]: open });
+        setDrawerState({ ...drawerState, [anchor]: open });
     };
 
-    const [anchorElNav, setAnchorElNav] = React.useState(null);;
-    const { user, logOut } = useFirebase()
-
-    const handleOpenNavMenu = (event) => {
-        setAnchorElNav(event.currentTarget);
-    };
-
-    const handleCloseNavMenu = () => {
-        setAnchorElNav(null);
-    };
-
-
+    const closeMobileMenu = () => setMobileMenuOpen(false);
 
     return (
-        <AppBar position="fixed" top="0" sx={{backgroundColor:'#0B9293  '}}>
-            <Container maxWidth="xl">
-                <Toolbar disableGutters>
-
-
-                    <Box sx={{ display: { xs: 'flex', md: 'none', width: '100%' } }}>
-                        <IconButton
-                            size="large"
-                            aria-label="account of current user"
-                            aria-controls="menu-appbar"
-                            aria-haspopup="true"
-                            onClick={handleOpenNavMenu}
-                            color="inherit"
-                        >
-                            <MenuIcon />
-                        </IconButton>
-                        <Menu
-                            id="menu-appbar"
-                            anchorEl={anchorElNav}
-                            anchorOrigin={{
-                                vertical: 'bottom',
-                                horizontal: 'left',
-                            }}
-                            // keepMounted
-                            transformOrigin={{
-                                vertical: 'top',
-                                horizontal: 'left',
-                            }}
-                            open={Boolean(anchorElNav)}
-                            onClose={handleCloseNavMenu}
-                            sx={{
-                                display: { xs: 'block', md: 'none' }
-                            }}
-                        >
-                            <Box sx={{ backgroundColor: 'black', display: 'flex', flexDirection: 'column', padding: '100px', alignItems: 'center' }}>
-                                <Link onClick={handleCloseNavMenu} className='link' to='/dashboard/ask'>প্রশ্ন করুন</Link>
-                                <Box className='dropdown'>
-                                    <Link className='link' to='/dashboard/questions'>সকল প্রশ্নোত্তর <i class="fas fa-caret-down"></i></Link>
-                                    <Box className='dropdown-content'>
-                                <Link className='link' to='/dashboard/holiness'>অজু/গোসল/পবিত্রতা/হায়েজ/নেফাস</Link>
-                                <Link className='link' to='/dashboard/sin'>অপরাধ ও গোনাহ</Link>
-                                <Link className='link' to='/dashboard/akidah'>আকিদা ও বিশ্বাস</Link>
-                                <Link className='link' to='/dashboard/akhirat'>আখিরাত</Link>
-                                <Link className='link' to='/dashboard/ajan'>আজান ও ইকামাত</Link>
-                                <Link className='link' to='/dashboard/adhunik'>আধুনিক মাসায়েল</Link>
-                                <Link className='link' to='/dashboard/adob'>আদব ও আখলাক</Link>
-                                <Link className='link' to='/dashboard/anondo'>আনন্দ বিনোদন</Link>
-                                <Link className='link' to='/dashboard/ahlehadith'>আহলে হাদিস</Link>
-                                <Link className='link' to='/dashboard/history'>ইতিহাস ও ঐতিহ্য</Link>
-                            </Box>
-                                </Box>
-                                <Link onClick={handleCloseNavMenu} className='link' to='/dashboard/'>প্রবন্ধ নিবন্ধ</Link>
-
-                                <Box className='dropdown'>
-                                    <Link className='link' to='/dashboard/'>অডিও ভিডিও <i class="fas fa-caret-down"></i></Link>
-                                    <Box className='dropdown-content'>
-                                        <Link onClick={handleCloseNavMenu} className='link' to='/dashboard/'>বয়ান</Link>
-                                        <Link onClick={handleCloseNavMenu} className='link' to='/dashboard/'>গজল</Link>
-
+        <Box component="header" className="site-header">
+            <Box component="nav" className="site-header__nav" aria-label="প্রধান নেভিগেশন">
+                <Container maxWidth={false} className="site-header__nav-inner">
+                    <Link className="site-brand" to="/" aria-label="ইদারাতুল বুহুস আল-ইসলামিয়া">
+                        <Box className="site-brand__mark" aria-hidden="true">
+                            <MenuBookOutlinedIcon />
+                        </Box>
+                        <Typography component="span" className="site-brand__name">ইদারাতুল বুহুস</Typography>
+                    </Link>
+                    <Box className="site-header__desktop-links">
+                        {navigation.map((item) => (
+                            <Box key={item.label} className="site-header__nav-item">
+                                <a className="site-header__nav-link" href={item.to}>{item.label}</a>
+                                {item.label === 'বিভাগসমূহ' && (
+                                    <Box className="site-header__dropdown">
+                                        {departmentCategories.map((category) => (
+                                            <a key={category.label} href={category.to}>{category.label}</a>
+                                        ))}
                                     </Box>
-                                </Box>
-                                <Link onClick={handleCloseNavMenu} className='link' to='/dashboard/'>কিতাব</Link>
-                                <Link onClick={handleCloseNavMenu} className='link' to='/dashboard/'>প্রকাশিত বই</Link>
-                                <Link className='link' to='/dashboard/'>দ্বীনী খিদমায় অংশ নিন</Link>
-                                <Link className='link' to='/dashboard/'>সংবাদ</Link>
-                                <Box onClick={handleCloseNavMenu}>
-                                    <Button title='এখানে ক্লিক করুন ' sx={{ color: 'white' }} onClick={toggleDrawer('right', true)}>সূচিপত্র</Button>
-                                </Box>
+                                )}
                             </Box>
-                        </Menu>
+                        ))}
+                        <Button
+                            component="a"
+                            href="/admission"
+                            className="site-header__ask-button"
+                        >
+                            ভর্তি হন
+                        </Button>
+                        <Box className="site-header__nav-item">
+                            <Button
+                                className="site-header__index-button"
+                                onClick={toggleDrawer('right', true)}
+                            >
+                                কোর্স তালিকা
+                            </Button>
+                        </Box>
+                        {user?.email ? (
+                            <Button className="site-header__account" onClick={logOut}>লগ আউট</Button>
+                        ) : (
+                            <Link className="site-header__account" to="/login">লগ ইন</Link>
+                        )}
                     </Box>
 
-                    <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, justifyContent: 'space-between' }}>
-                        <Link className='link' to='/'><i class="fas fa-home"></i></Link>
-                        <Link className='link' to='/dashboard/ask'>প্রশ্ন করুন</Link>
-                        <Box className='dropdown'>
-                        <Link className='link' to='/dashboard/questions'>সকল প্রশ্নোত্তর <i class="fas fa-caret-down"></i></Link>
-                                    <Box className='dropdown-content'>
-                                <Link className='link' to='/dashboard/holiness'>অজু/গোসল/পবিত্রতা/হায়েজ/নেফাস</Link>
-                                <Link className='link' to='/dashboard/sin'>অপরাধ ও গোনাহ</Link>
-                                <Link className='link' to='/dashboard/akidah'>আকিদা ও বিশ্বাস</Link>
-                                <Link className='link' to='/dashboard/akhirat'>আখিরাত</Link>
-                                <Link className='link' to='/dashboard/ajan'>আজান ও ইকামাত</Link>
-                                <Link className='link' to='/dashboard/adhunik'>আধুনিক মাসায়েল</Link>
-                                <Link className='link' to='/dashboard/adob'>আদব ও আখলাক</Link>
-                                <Link className='link' to='/dashboard/anondo'>আনন্দ বিনোদন</Link>
-                                <Link className='link' to='/dashboard/ahlehadith'>আহলে হাদিস</Link>
-                                <Link className='link' to='/dashboard/history'>ইতিহাস ও ঐতিহ্য</Link>
-                            </Box>
-                        </Box>
-                        <Link className='link' to='/'>প্রবন্ধ নিবন্ধ</Link>
+                    <IconButton
+                        className="site-header__mobile-toggle"
+                        aria-label={mobileMenuOpen ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
+                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    >
+                        {mobileMenuOpen ? <CloseRoundedIcon /> : <MenuRoundedIcon />}
+                    </IconButton>
+                </Container>
+            </Box>
 
-                        <Box className='dropdown'>
-                            <Link className='link' to='/'>অডিও ভিডিও <i class="fas fa-caret-down"></i></Link>
-                            <Box className='dropdown-content'>
-                                <Link className='link' to='/'>বয়ান</Link>
-                                <Link className='link' to='/'>গজল</Link>
+            <Drawer
+                anchor="right"
+                open={mobileMenuOpen}
+                onClose={closeMobileMenu}
+                PaperProps={{ className: 'site-header__mobile-drawer' }}
+            >
+                <Box className="site-header__mobile-heading">
+                    <Typography component="span">মেনু</Typography>
+                    <IconButton aria-label="মেনু বন্ধ করুন" onClick={closeMobileMenu}>
+                        <CloseRoundedIcon />
+                    </IconButton>
+                </Box>
+                <List>
+                    {navigation.map((item) => (
+                        <ListItemButton
+                            key={item.label}
+                            component="a"
+                            href={item.to}
+                            onClick={closeMobileMenu}
+                        >
+                            <ListItemText primary={item.label} />
+                        </ListItemButton>
+                    ))}
+                    <ListItemButton component="a" href="/admission" onClick={closeMobileMenu}>
+                        <ListItemText primary="ভর্তি হন" />
+                    </ListItemButton>
+                    <ListItemButton onClick={(event) => {
+                        closeMobileMenu();
+                        toggleDrawer('right', true)(event);
+                    }}>
+                        <ListItemText primary="কোর্স তালিকা" />
+                    </ListItemButton>
+                    {user?.email ? (
+                        <ListItemButton onClick={() => {
+                            closeMobileMenu();
+                            logOut();
+                        }}>
+                            <ListItemText primary="লগ আউট" />
+                        </ListItemButton>
+                    ) : (
+                        <ListItemButton component={Link} to="/login" onClick={closeMobileMenu}>
+                            <ListItemText primary="লগ ইন" />
+                        </ListItemButton>
+                    )}
+                </List>
+            </Drawer>
 
-                            </Box>
-                        </Box>
-                        <Link className='link' to='/'>কিতাব</Link>
-                        <Link className='link' to='/'>প্রকাশিত বই</Link>
-                        <Link className='link' to='/'>দ্বীনী খিদমায় অংশ নিন</Link>
-                        <Button title='এখানে ক্লিক করুন ' sx={{ color: 'white' }} onClick={toggleDrawer('right', true)}>সূচিপত্র</Button>
-                    </Box>
-                    <ListDrawer
-                        toggleDrawer={toggleDrawer}
-                        state={state}
-                    ></ListDrawer>
-                    {user?.email ? <Typography>
-                        <button onClick={logOut}>log out</button>
-                    </Typography> : <Link className='link' to='/login'>login</Link>
-                    }
-                </Toolbar>
-            </Container>
-        </AppBar>
+            <ListDrawer toggleDrawer={toggleDrawer} state={drawerState} />
+        </Box>
     );
 };
 
